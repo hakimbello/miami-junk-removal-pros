@@ -33,29 +33,21 @@
   const leadForms = document.querySelectorAll(".quote-form, .quote-detail-form");
   const requestedService = new URLSearchParams(window.location.search).get("service");
 
-  const track = (name, parameters = {}) => {
-    if (typeof window.gtag !== "function") return false;
+  const track = (name, value) => {
     try {
-      window.gtag("event", name, {
-        page_location: window.location.origin + window.location.pathname,
-        page_path: window.location.pathname,
-        page_referrer: document.referrer ? new URL(document.referrer).origin : "",
-        ...parameters,
-      });
-      return true;
+      window.siteAnalytics?.track(name, value);
     } catch {
-      return false;
+      // Keep quote and navigation behavior independent of analytics.
     }
   };
 
-  const approvedCategories = new Set(["junk_removal", "property_cleanouts", "commercial_junk_removal", "property_cleaning", "local_delivery"]);
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a");
     const href = link?.getAttribute("href");
     if (href?.startsWith("tel:")) track("click_to_call");
     if (href?.startsWith("sms:")) track("click_to_text");
     const category = link?.closest("[data-service-category]")?.dataset.serviceCategory;
-    if (approvedCategories.has(category)) track("service_category_click", { service_category: category });
+    if (category) track("service_category_click", category);
   });
 
   leadForms.forEach((form) => {
@@ -105,10 +97,7 @@
 
     // Keep the existing form_type values for analytics reports.
     const formType = form.classList.contains("quote-detail-form") ? "photo_quote" : "quick_quote";
-    const trackStart = () => {
-      if (track("quote_form_start", { form_type: formType })) form.removeEventListener("focusin", trackStart);
-    };
-    form.addEventListener("focusin", trackStart);
+    form.addEventListener("focusin", () => track("quote_form_start", formType), { once: true });
 
     const status = form.querySelector("[data-quote-status]");
     const button = form.querySelector('button[type="submit"]');
@@ -145,7 +134,7 @@
         }
         form.reset();
         status.textContent = "We received your request and will contact you about your quote.";
-        track("generate_lead", { form_type: formType });
+        track("generate_lead", formType);
       } catch {
         status.textContent = "We couldn’t confirm receipt. Your details are still here. Call or text us to check before resending.";
       } finally {
