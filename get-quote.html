@@ -4,11 +4,11 @@
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
           <title>Request a Junk Removal or Delivery Quote | Miami Junk Removal Pros</title>
-          <meta name="description" content="Send photos and job details for junk removal, property cleanouts, local delivery, or cleaning in Miami-Dade and Broward.">
+          <meta name="description" content="Request a quote for junk removal, property cleanouts, local delivery, or cleaning in Miami-Dade and Broward. Text photos if you have them.">
           <meta name="robots" content="index,follow">
           <link rel="canonical" href="https://www.miamijunkremovalpros.com/get-quote">
           <meta property="og:title" content="Request a Junk Removal or Delivery Quote | Miami Junk Removal Pros">
-          <meta property="og:description" content="Send photos and job details for junk removal, property cleanouts, local delivery, or cleaning in Miami-Dade and Broward.">
+          <meta property="og:description" content="Request a quote for junk removal, property cleanouts, local delivery, or cleaning in Miami-Dade and Broward. Text photos if you have them.">
           <meta property="og:type" content="website">
           <meta property="og:url" content="https://www.miamijunkremovalpros.com/get-quote">
           <meta property="og:site_name" content="Miami Junk Removal Pros">
@@ -26,7 +26,7 @@
     {
       "@type": "WebPage",
       "name": "Request a Quote",
-      "description": "Send photos and job details for junk removal, property cleanouts, local delivery, or cleaning in Miami-Dade and Broward.",
+      "description": "Request a quote for junk removal, property cleanouts, local delivery, or cleaning in Miami-Dade and Broward. Text photos if you have them.",
       "url": "https://www.miamijunkremovalpros.com/get-quote",
       "publisher": {
         "@id": "https://www.miamijunkremovalpros.com/#business"
@@ -52,20 +52,19 @@
     <div class="container">
       <p class="hero-label">Miami-Dade &amp; Broward</p>
       <h1>Request a Quote</h1>
-      <p class="hero-sub">Share photos and job details so we can assess scope, access, and availability before preparing an estimate.</p>
+      <p class="hero-sub">Share your job details so we can assess scope, access, and availability before preparing an estimate. You can also text us photos.</p>
     </div>
   </section>
-  <section class="content-section quote-upload-section">
+  <section class="content-section quote-detail-section">
     <div class="container">
-      <div class="quote-upload-wrap">
-        <div class="quote-upload-form-side">
+      <div class="quote-detail-wrap">
+        <div class="quote-detail-form-side">
           <h2>Tell Us About Your Job</h2>
-          <p class="quote-upload-intro">Describe what you need and add photos if you have them.</p>
+          <p>Describe what you need so we can prepare your quote.</p>
           <form
-            class="photo-quote-form"
+            class="quote-detail-form"
             action="https://formspree.io/f/xwvdblkd"
             method="POST"
-            enctype="multipart/form-data"
           >
             <div class="form-group">
               <label for="pq-name">Your Name *</label>
@@ -136,21 +135,14 @@
               <textarea data-delivery-description id="pq-description" name="description" rows="4" placeholder="e.g. A sofa and a mattress on the third floor. Elevator access is available." required></textarea>
             </div>
             <div class="form-group">
-              <label for="pq-photos">Upload Photos (2–3 recommended)</label>
-              <div class="photo-upload-area">
-                <input type="file" id="pq-photos" name="photos" accept="image/*" multiple class="photo-input" aria-describedby="photo-tip">
-                <div class="photo-upload-placeholder" id="photoPlaceholder">
-
-                  <p class="upload-sub">JPG, PNG, or HEIC. If an image can’t be previewed, its filename still appears.</p>
-                </div>
-                <div class="photo-preview-grid" id="photoPreviewGrid"></div>
-                <p class="photo-status" id="photo-status" role="status"></p>
-              </div>
-              <p class="photo-tip" id="photo-tip">The more we can see, the more accurate your quote will be.</p>
-            </div>
-            <div class="form-group">
               <label data-delivery-access-label for="pq-access">Any Access Challenges?</label>
               <input data-delivery-access type="text" id="pq-access" name="access_notes" placeholder="e.g. 2nd floor walk-up, no elevator, tight hallway, HOA building">
+            </div>
+            <div class="quote-photo-sms">
+              <h3>Have Photos of Your Items?</h3>
+              <p>Text us 2–3 photos of your items for a more accurate quote.</p>
+              <a class="btn-secondary" href="sms:+13059285773">Text Your Photos</a>
+              <p class="form-note">Photos are optional. You may continue submitting your quote request below.</p>
             </div>
             <button type="submit" class="btn-primary quote-submit-btn">Request a Quote</button>
             <p class="quote-status" data-quote-status role="status"></p>
@@ -160,14 +152,14 @@
             </p>
           </form>
         </div>
-        <div class="quote-upload-info-side">
+        <div class="quote-detail-info-side">
           <div class="quote-how-it-works">
             <h2>How It Works</h2>
             <ol class="how-steps">
               <li>
                 <div>
                   <strong>Share the job details</strong>
-                  <p>Describe the work and add photos if you have them.</p>
+                  <p>Describe the work in the form and text photos if you have them.</p>
                 </div>
               </li>
               <li>
@@ -210,49 +202,6 @@
 <nav class="mobile-cta" aria-label="Quick contact">
   <a href="sms:+13059285773">Text a Photo</a> <a href="tel:+13059285773" aria-label="Call (305) 928-5773">(305) 928-5773</a>
 </nav>
-          <script>
-(function() {
-  const input = document.getElementById('pq-photos');
-  const previewGrid = document.getElementById('photoPreviewGrid');
-  const placeholder = document.getElementById('photoPlaceholder');
-  const status = document.getElementById('photo-status');
-  let selection = 0;
-  input.addEventListener('change', function() {
-    const files = Array.from(input.files);
-    const currentSelection = ++selection;
-    placeholder.hidden = files.length > 0;
-    status.textContent = files.length ? files.length + (files.length === 1 ? ' photo selected' : ' photos selected') : '';
-    previewGrid.replaceChildren();
-    files.forEach(function(file) {
-      const tile = document.createElement('div');
-      tile.className = 'preview-thumb';
-      const name = document.createElement('span');
-      name.className = 'preview-name';
-      name.textContent = file.name;
-      tile.appendChild(name);
-      previewGrid.appendChild(tile);
-
-      const reader = new FileReader();
-      reader.onload = function(event) {
-        if (currentSelection !== selection) return;
-        const image = document.createElement('img');
-        image.alt = '';
-        image.onload = function() {
-          if (currentSelection === selection) tile.prepend(image);
-        };
-        image.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  });
-  input.form.addEventListener('reset', function() {
-    selection++;
-    placeholder.hidden = false;
-    status.textContent = '';
-    previewGrid.replaceChildren();
-  });
-})();
-</script>
           <script src="/js/main.js"></script>
         </body>
         </html>

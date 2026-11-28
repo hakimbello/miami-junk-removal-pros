@@ -30,7 +30,7 @@
     });
   }
 
-  const leadForms = document.querySelectorAll(".quote-form, .photo-quote-form");
+  const leadForms = document.querySelectorAll(".quote-form, .quote-detail-form");
   const requestedService = new URLSearchParams(window.location.search).get("service");
 
   const track = (name, parameters = {}) => {
@@ -103,7 +103,8 @@
       updateDeliveryFields();
     }
 
-    const formType = form.classList.contains("photo-quote-form") ? "photo_quote" : "quick_quote";
+    // Keep the existing form_type values for analytics reports.
+    const formType = form.classList.contains("quote-detail-form") ? "photo_quote" : "quick_quote";
     const trackStart = () => {
       if (track("quote_form_start", { form_type: formType })) form.removeEventListener("focusin", trackStart);
     };
@@ -122,11 +123,10 @@
       button.disabled = true;
       status.textContent = "Sending your request…";
       try {
-        const fields = new FormData(form);
         const response = await fetch(form.action, {
           method: form.method,
           headers: { Accept: "application/json" },
-          body: form.enctype === "multipart/form-data" ? fields : new URLSearchParams(fields),
+          body: new URLSearchParams(new FormData(form)),
           signal: window.AbortSignal?.timeout?.(45000),
         });
 
@@ -134,7 +134,7 @@
           if (response.status >= 500) throw new Error("Submission confirmation unavailable");
           status.textContent = response.status === 429
             ? "The form is temporarily busy. Please wait and try again, or text us a photo."
-            : "Your request was rejected. Check your details and photos, or call or text us for a quote.";
+            : "Your request was rejected. Check your details, or call or text us for a quote.";
           return;
         }
 
