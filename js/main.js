@@ -1,36 +1,62 @@
 (function () {
-  var menuToggle = document.getElementById("menu-toggle");
-  var mainNav = document.getElementById("main-nav");
-  var header = document.getElementById("site-header");
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", function () {
-      var expanded = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!expanded));
-      mainNav.classList.toggle("open");
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("main-nav");
+
+  if (toggle && nav) {
+    const setMenu = (open) => {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+
+    nav.classList.add("nav-ready");
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") === "false"));
+    nav.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (!link || toggle.getAttribute("aria-expanded") !== "true") return;
+      setMenu(false);
+      const url = new URL(link.href);
+      if (!url.hash || url.pathname !== window.location.pathname || url.search !== window.location.search) return;
+      const target = document.getElementById(url.hash.slice(1));
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
+      setMenu(false);
+      if (toggle.getClientRects().length) toggle.focus();
     });
   }
-  var triggers = document.querySelectorAll(".nav-trigger");
-  triggers.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var parent = btn.closest(".nav-group");
-      if (!parent) return;
-      var isOpen = parent.classList.contains("open");
-      parent.classList.toggle("open", !isOpen);
-      btn.setAttribute("aria-expanded", String(!isOpen));
+
+  const leadForms = document.querySelectorAll(".quote-form, .photo-quote-form");
+  const service = document.getElementById("pq-service");
+  if (service && new URLSearchParams(window.location.search).get("service") === "commercial") {
+    service.value = "Commercial Junk Removal";
+  }
+
+  const track = (name, parameters = {}) => {
+    if (typeof window.gtag !== "function") return false;
+    window.gtag("event", name, {
+      page_location: window.location.origin + window.location.pathname,
+      page_path: window.location.pathname,
+      ...parameters,
     });
+    return true;
+  };
+
+  document.addEventListener("click", (event) => {
+    const href = event.target.closest("a")?.getAttribute("href");
+    if (href?.startsWith("tel:")) track("click_to_call");
+    if (href?.startsWith("sms:")) track("click_to_text");
   });
-  function updateHeaderState() {
-    if (!header) return;
-    if (window.scrollY > 10) header.classList.add("scrolled");
-    else header.classList.remove("scrolled");
-  }
-  window.addEventListener("scroll", updateHeaderState);
-  updateHeaderState();
-  document.querySelectorAll(".track-call").forEach(function (el) {
-    el.addEventListener("click", function () {
-      var payload = { event: "click_to_call", label: el.textContent.trim(), page: window.location.pathname, timestamp: new Date().toISOString() };
-      try { localStorage.setItem("mjrp_last_call_click", JSON.stringify(payload)); } catch (e) {}
-      if (window.gtag) window.gtag("event", "click_to_call", { event_category: "engagement", event_label: payload.page });
-    });
+
+  leadForms.forEach((form) => {
+    const form_type = form.classList.contains("photo-quote-form") ? "photo_quote" : "quick_quote";
+    const trackStart = () => {
+      if (track("quote_form_start", { form_type })) form.removeEventListener("focusin", trackStart);
+    };
+    form.addEventListener("focusin", trackStart);
   });
 })();
