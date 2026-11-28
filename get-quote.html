@@ -3,12 +3,12 @@
         <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>Request a Junk Removal or Cleanout Quote | Miami Junk Removal Pros</title>
-          <meta name="description" content="Send photos and job details for a junk removal, property cleanout, commercial pickup, or cleaning estimate in Miami-Dade and Broward.">
+          <title>Request a Junk Removal or Delivery Quote | Miami Junk Removal Pros</title>
+          <meta name="description" content="Send photos and job details for junk removal, property cleanouts, local delivery, or cleaning in Miami-Dade and Broward.">
           <meta name="robots" content="index,follow">
           <link rel="canonical" href="https://www.miamijunkremovalpros.com/get-quote">
-          <meta property="og:title" content="Request a Junk Removal or Cleanout Quote | Miami Junk Removal Pros">
-          <meta property="og:description" content="Send photos and job details for a junk removal, property cleanout, commercial pickup, or cleaning estimate in Miami-Dade and Broward.">
+          <meta property="og:title" content="Request a Junk Removal or Delivery Quote | Miami Junk Removal Pros">
+          <meta property="og:description" content="Send photos and job details for junk removal, property cleanouts, local delivery, or cleaning in Miami-Dade and Broward.">
           <meta property="og:type" content="website">
           <meta property="og:url" content="https://www.miamijunkremovalpros.com/get-quote">
           <meta property="og:site_name" content="Miami Junk Removal Pros">
@@ -26,7 +26,7 @@
     {
       "@type": "WebPage",
       "name": "Request a Quote",
-      "description": "Send photos and job details for a junk removal, property cleanout, commercial pickup, or cleaning estimate in Miami-Dade and Broward.",
+      "description": "Send photos and job details for junk removal, property cleanouts, local delivery, or cleaning in Miami-Dade and Broward.",
       "url": "https://www.miamijunkremovalpros.com/get-quote",
       "publisher": {
         "@id": "https://www.miamijunkremovalpros.com/#business"
@@ -43,7 +43,7 @@
     <a class="logo" href="/"><img src="/logo-brandV5.png" width="400" height="120" alt="Miami Junk Removal Pros"></a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
     <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-      <a href="/">Home</a><a href="/#services">Services</a><a href="/pages/property-cleanouts-miami">Property Cleanouts</a><a href="/pages/commercial-junk-removal-miami">Commercial</a><a href="/pricing">Pricing</a><a href="/#service-areas">Service Areas</a><a href="/about">About</a><a class="nav-quote" href="/get-quote">Get a Quote</a>
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/pages/property-cleanouts-miami">Property Cleanouts</a><a href="/pages/commercial-junk-removal-miami">Commercial</a><a href="/#local-delivery">Delivery</a><a href="/pricing">Pricing</a><a href="/#service-areas">Service Areas</a><a href="/about">About</a><a class="nav-quote" href="/get-quote">Get a Quote</a>
     </nav>
   </div>
 </header>
@@ -76,8 +76,8 @@
               <input type="tel" id="pq-phone" name="phone" placeholder="(305) 000-0000" autocomplete="tel" required>
             </div>
             <div class="form-group">
-              <label for="pq-address">Service Address or City *</label>
-              <input type="text" id="pq-address" name="address" placeholder="e.g. 123 Main St, Miami Beach or Hialeah" required>
+              <label data-service-location-label for="pq-address">Service Address or City *</label>
+              <input data-service-location type="text" id="pq-address" name="address" placeholder="e.g. 123 Main St, Miami Beach or Hialeah" required>
             </div>
             <div class="form-group">
               <label for="pq-service">Service Type *</label>
@@ -96,8 +96,28 @@
                 <option value="Apartment Turnover Cleaning">Apartment Turnover Cleaning</option>
                 <option value="Move Out Cleaning">Move Out Cleaning</option>
                 <option value="Commercial Junk Removal">Commercial Junk Removal</option>
+                <option data-delivery disabled value="Furniture pickup and delivery" data-quote-key="furniture-delivery">Furniture pickup and delivery</option>
+                <option data-delivery disabled value="Marketplace furniture pickup from businesses" data-quote-key="marketplace-delivery">Marketplace furniture pickup from businesses</option>
+                <option data-delivery disabled value="Furniture store pickup and delivery" data-quote-key="store-delivery">Furniture store pickup and delivery</option>
+                <option data-delivery disabled value="Local commercial merchandise delivery" data-quote-key="merchandise-delivery">Local commercial merchandise delivery</option>
+                <option data-delivery disabled value="Scheduled business courier services" data-quote-key="courier-routes">Scheduled business courier services</option>
+                <option data-delivery disabled value="Furniture delivery with old furniture removal" data-quote-key="delivery-haul-away">Furniture delivery with old furniture removal</option>
                 <option value="Other">Other</option>
               </select>
+              <noscript><p>For furniture or business delivery quotes, <a href="sms:+13059285773">text (305) 928-5773</a>.</p></noscript>
+              <fieldset class="delivery-fields" data-delivery-fields disabled hidden>
+                <legend>Delivery details</legend>
+                <p>Pickup must be at a store, warehouse, or other business location. Add other stops in the job description.</p>
+                <div class="form-group">
+                  <label for="pq-delivery-location">Delivery location or ZIP code</label>
+                  <input id="pq-delivery-location" name="delivery_location" required>
+                </div>
+                <div class="form-group">
+                  <label for="pq-delivery-dimensions">Approximate item dimensions</label>
+                  <input id="pq-delivery-dimensions" name="item_dimensions" required placeholder="Length × width × height">
+                </div>
+                <label class="delivery-origin" for="pq-delivery-business-pickup"><input id="pq-delivery-business-pickup" type="checkbox" name="business_pickup" value="Yes" required> Pickup is at a business location</label>
+              </fieldset>
             </div>
             <div class="form-group">
               <label for="pq-date">Preferred Date *</label>
@@ -113,7 +133,7 @@
             </div>
             <div class="form-group">
               <label for="pq-description">Describe the work you need *</label>
-              <textarea id="pq-description" name="description" rows="4" placeholder="e.g. A sofa and a mattress on the third floor. Elevator access is available." required></textarea>
+              <textarea data-delivery-description id="pq-description" name="description" rows="4" placeholder="e.g. A sofa and a mattress on the third floor. Elevator access is available." required></textarea>
             </div>
             <div class="form-group">
               <label for="pq-photos">Upload Photos (2–3 recommended)</label>
@@ -129,8 +149,8 @@
               <p class="photo-tip" id="photo-tip">The more we can see, the more accurate your quote will be.</p>
             </div>
             <div class="form-group">
-              <label for="pq-access">Any Access Challenges?</label>
-              <input type="text" id="pq-access" name="access_notes" placeholder="e.g. 2nd floor walk-up, no elevator, tight hallway, HOA building">
+              <label data-delivery-access-label for="pq-access">Any Access Challenges?</label>
+              <input data-delivery-access type="text" id="pq-access" name="access_notes" placeholder="e.g. 2nd floor walk-up, no elevator, tight hallway, HOA building">
             </div>
             <button type="submit" class="btn-primary quote-submit-btn">Request a Quote</button>
             <p class="quote-status" data-quote-status role="status"></p>

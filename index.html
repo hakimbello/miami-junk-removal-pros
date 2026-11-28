@@ -98,7 +98,7 @@
     <a class="logo" href="/"><img src="/logo-brandV5.png" width="400" height="120" alt="Miami Junk Removal Pros"></a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
     <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-      <a href="/">Home</a><a href="/#services">Services</a><a href="/pages/property-cleanouts-miami">Property Cleanouts</a><a href="/pages/commercial-junk-removal-miami">Commercial</a><a href="/pricing">Pricing</a><a href="/#service-areas">Service Areas</a><a href="/about">About</a><a class="nav-quote" href="/get-quote">Get a Quote</a>
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/pages/property-cleanouts-miami">Property Cleanouts</a><a href="/pages/commercial-junk-removal-miami">Commercial</a><a href="/#local-delivery">Delivery</a><a href="/pricing">Pricing</a><a href="/#service-areas">Service Areas</a><a href="/about">About</a><a class="nav-quote" href="/get-quote">Get a Quote</a>
     </nav>
   </div>
 </header>
@@ -114,6 +114,31 @@
   <div class="container">
     <h2>Services</h2>
     <div class="service-grid"><article class="service-card" data-service-category="junk_removal"><h3>Junk removal</h3><p>Furniture, mattresses, ready-to-move appliances, electronics, and household junk.</p><ul><li><a href="/pages/same-day-junk-removal-miami">Household and same-day junk removal</a></li><li><a href="/pages/furniture-removal-miami">Furniture removal</a></li><li><a href="/pages/furniture-disposal-miami">Furniture disposal guide</a></li><li><a href="/pages/mattress-removal-miami">Mattress removal</a></li><li><a href="/pages/appliance-removal-miami">Appliance removal</a></li><li><a href="/pages/electronics-removal-miami">Electronics removal</a></li><li><a href="/pages/yard-debris-removal-miami">Light, bagged yard waste</a></li></ul></article><article class="service-card" data-service-category="property_cleanouts"><h3>Property cleanouts</h3><p>Clear furniture and household items from an apartment, rental, garage, storage unit, or estate.</p><ul><li><a href="/pages/property-cleanouts-miami">Explore property cleanouts</a></li><li><a href="/pages/estate-cleanout-miami">Estate and probate cleanouts</a></li><li><a href="/pages/hoarding-cleanout-miami">Manageable hoarding cleanouts</a></li></ul></article><article class="service-card" data-service-category="commercial_junk_removal"><h3>Commercial junk removal</h3><p>Office furniture removal and cleanouts for offices, retail spaces, and managed properties.</p><ul><li><a href="/pages/commercial-junk-removal-miami">Commercial and recurring work</a></li></ul></article><article class="service-card" data-service-category="property_cleaning"><h3>Property cleaning</h3><p>Request a move-out clean or a turnover between tenants or guests.</p><ul><li><a href="/pages/move-out-cleaning-miami">Move-out cleaning</a></li><li><a href="/pages/apartment-turnover-cleaning-miami">Apartment turnover cleaning</a></li><li><a href="/pages/airbnb-cleaning-miami">Airbnb and vacation rental cleaning</a></li></ul></article></div>
+  </div>
+</section>
+<section class="section section-light" id="local-delivery" data-service-category="local_delivery">
+  <div class="container">
+    <h2>Local furniture and business delivery</h2>
+    <p>Arrange furniture pickup from a store or business warehouse, including single items and Marketplace purchases from businesses. For Miami-Dade and Broward businesses, we quote local merchandise deliveries and scheduled courier routes.</p>
+    <div class="service-grid">
+      <article class="service-card">
+        <h3>Furniture delivery</h3>
+        <p>Send the dimensions and access details. If you’re replacing an old piece, ask for delivery and haul-away in one written quote.</p>
+        <ul>
+          <li><a href="/pages/furniture-delivery-miami">Furniture and single-item delivery</a></li>
+          <li><a href="/pages/furniture-store-pickup-miami">Furniture store pickup</a></li>
+          <li><a href="/pages/marketplace-furniture-pickup-miami">Marketplace pickup from businesses</a></li>
+        </ul>
+      </article>
+      <article class="service-card">
+        <h3>Business delivery</h3>
+        <p>Share your cargo, pickup location, and stop list. Ask about recurring routes for local business merchandise.</p>
+        <ul>
+          <li><a href="/pages/commercial-merchandise-delivery-miami">Local commercial merchandise delivery</a></li>
+          <li><a href="/pages/business-delivery-routes-miami">Scheduled business courier services</a></li>
+        </ul>
+      </article>
+    </div>
   </div>
 </section>
 <section class="section real-jobs">
@@ -167,8 +192,8 @@
                 <input type="tel" id="phone" name="phone" placeholder="(305) 000-0000" autocomplete="tel" required>
               </div>
               <div class="form-group">
-                <label for="address">Service Address or City</label>
-                <input type="text" id="address" name="address" placeholder="e.g. Miami Beach, Hialeah, Coral Gables" required>
+                <label data-service-location-label for="address">Service Address or City</label>
+                <input data-service-location type="text" id="address" name="address" placeholder="e.g. Miami Beach, Hialeah, Coral Gables" required>
               </div>
               <div class="form-group">
                 <label for="service">Service Needed</label>
@@ -187,12 +212,40 @@
                   <option value="Hoarding Cleanout">Hoarding Cleanout</option>
                   <option value="Move Out Cleaning">Move Out Cleaning</option>
                   <option value="Commercial Junk Removal">Commercial Junk Removal</option>
-                  <option value="Other">Other</option>
+                  <option data-delivery disabled value="Furniture pickup and delivery" data-quote-key="furniture-delivery">Furniture pickup and delivery</option>
+                <option data-delivery disabled value="Marketplace furniture pickup from businesses" data-quote-key="marketplace-delivery">Marketplace furniture pickup from businesses</option>
+                <option data-delivery disabled value="Furniture store pickup and delivery" data-quote-key="store-delivery">Furniture store pickup and delivery</option>
+                <option data-delivery disabled value="Local commercial merchandise delivery" data-quote-key="merchandise-delivery">Local commercial merchandise delivery</option>
+                <option data-delivery disabled value="Scheduled business courier services" data-quote-key="courier-routes">Scheduled business courier services</option>
+                <option data-delivery disabled value="Furniture delivery with old furniture removal" data-quote-key="delivery-haul-away">Furniture delivery with old furniture removal</option>
+                <option value="Other">Other</option>
                 </select>
+              <noscript><p>For furniture or business delivery quotes, <a href="sms:+13059285773">text (305) 928-5773</a>.</p></noscript>
+              <fieldset class="delivery-fields" data-delivery-fields disabled hidden>
+                <legend>Delivery details</legend>
+                <p>Pickup must be at a store, warehouse, or other business location. Add other stops in the job description.</p>
+                <div class="form-group">
+                  <label for="delivery-location">Delivery location or ZIP code</label>
+                  <input id="delivery-location" name="delivery_location" required>
+                </div>
+                <div class="form-group">
+                  <label for="delivery-dimensions">Approximate item dimensions</label>
+                  <input id="delivery-dimensions" name="item_dimensions" required placeholder="Length × width × height">
+                </div>
+                <label class="delivery-origin" for="delivery-business-pickup"><input id="delivery-business-pickup" type="checkbox" name="business_pickup" value="Yes" required> Pickup is at a business location</label>
+                <div class="form-group">
+                  <label for="delivery-access">Pickup and delivery access <small>(optional)</small></label>
+                  <input id="delivery-access" name="access_notes" placeholder="Stairs, elevator, dock, or loading access at either stop">
+                </div>
+                <div class="form-group">
+                  <label for="delivery-date">Preferred date or schedule <small>(optional)</small></label>
+                  <input id="delivery-date" name="preferred_date" placeholder="Date or recurring days">
+                </div>
+              </fieldset>
               </div>
               <div class="form-group">
-                <label for="message">Describe what needs to be removed (optional)</label>
-                <textarea id="message" name="message" placeholder="e.g. Old couch, mattress, and 3 bags of junk in a 2nd floor apartment" rows="3"></textarea>
+                <label data-delivery-description-label for="message">Describe what needs to be removed (optional)</label>
+                <textarea data-delivery-description id="message" name="message" placeholder="e.g. Old couch, mattress, and 3 bags of junk in a 2nd floor apartment" rows="3"></textarea>
               </div>
               <button type="submit" class="btn-primary">Request a Quote</button>
             <p class="quote-status" data-quote-status role="status"></p>

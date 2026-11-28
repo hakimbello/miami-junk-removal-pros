@@ -31,10 +31,7 @@
   }
 
   const leadForms = document.querySelectorAll(".quote-form, .photo-quote-form");
-  const service = document.getElementById("pq-service");
-  if (service && new URLSearchParams(window.location.search).get("service") === "commercial") {
-    service.value = "Commercial Junk Removal";
-  }
+  const requestedService = new URLSearchParams(window.location.search).get("service");
 
   const track = (name, parameters = {}) => {
     if (typeof window.gtag !== "function") return false;
@@ -51,7 +48,7 @@
     }
   };
 
-  const approvedCategories = new Set(["junk_removal", "property_cleanouts", "commercial_junk_removal", "property_cleaning"]);
+  const approvedCategories = new Set(["junk_removal", "property_cleanouts", "commercial_junk_removal", "property_cleaning", "local_delivery"]);
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a");
     const href = link?.getAttribute("href");
@@ -62,6 +59,50 @@
   });
 
   leadForms.forEach((form) => {
+    const service = form.elements.service;
+    const deliveryFields = form.querySelector("[data-delivery-fields]");
+    if (service && deliveryFields) {
+      const deliveryOptions = [...service.querySelectorAll("[data-delivery]")];
+      deliveryOptions.forEach((option) => { option.disabled = false; });
+
+      if (service.id === "pq-service") {
+        const preselected = deliveryOptions.find((option) => option.dataset.quoteKey === requestedService);
+        if (preselected) service.value = preselected.value;
+        if (requestedService === "commercial") service.value = "Commercial Junk Removal";
+      }
+
+      const location = form.querySelector("[data-service-location]");
+      const locationLabel = form.querySelector("[data-service-location-label]");
+      const description = form.querySelector("[data-delivery-description]");
+      const descriptionLabel = form.querySelector("[data-delivery-description-label]");
+      const access = form.querySelector("[data-delivery-access]");
+      const accessLabel = form.querySelector("[data-delivery-access-label]");
+      const originalLocationLabel = locationLabel.textContent;
+      const originalLocationPlaceholder = location.placeholder;
+      const originalDescriptionLabel = descriptionLabel?.textContent;
+      const originalDescriptionPlaceholder = description.placeholder;
+      const originalDescriptionRequired = description.required;
+      const originalAccessLabel = accessLabel?.textContent;
+      const originalAccessPlaceholder = access?.placeholder;
+
+      const updateDeliveryFields = () => {
+        const delivery = service.selectedOptions[0]?.hasAttribute("data-delivery") === true;
+        deliveryFields.hidden = deliveryFields.disabled = !delivery;
+        locationLabel.textContent = delivery ? "Business pickup location or ZIP code" : originalLocationLabel;
+        location.placeholder = delivery ? "Store or warehouse address or ZIP code" : originalLocationPlaceholder;
+        description.required = delivery || originalDescriptionRequired;
+        description.placeholder = delivery ? "Item, quantity, approximate weight, and any other stops" : originalDescriptionPlaceholder;
+        if (descriptionLabel) descriptionLabel.textContent = delivery ? "Describe the items and any additional stops" : originalDescriptionLabel;
+        if (accessLabel) accessLabel.textContent = delivery ? "Pickup and delivery access (optional)" : originalAccessLabel;
+        if (access) access.placeholder = delivery ? "Stairs, elevator, dock, or loading access at either stop" : originalAccessPlaceholder;
+      };
+
+      service.addEventListener("change", updateDeliveryFields);
+      form.addEventListener("reset", () => queueMicrotask(updateDeliveryFields));
+      window.addEventListener("pageshow", updateDeliveryFields);
+      updateDeliveryFields();
+    }
+
     const formType = form.classList.contains("photo-quote-form") ? "photo_quote" : "quick_quote";
     const trackStart = () => {
       if (track("quote_form_start", { form_type: formType })) form.removeEventListener("focusin", trackStart);

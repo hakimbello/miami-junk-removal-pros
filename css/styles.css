@@ -44,7 +44,7 @@ p:last-child { margin-bottom: 0; }
 .main-nav .nav-quote { background: var(--coral); border-radius: .45rem; justify-content: center; padding-inline: .9rem; }
 .main-nav .nav-quote:hover { background: var(--coral-hover); }
 .main-nav.nav-ready:not(.open) { display: none; }
-@media (min-width: 65rem) {
+@media (min-width: 70rem) {
   .header-inner { flex-wrap: nowrap; }
   .menu-toggle { display: none; }
   .main-nav, .main-nav.nav-ready:not(.open) { display: flex; align-items: center; justify-content: flex-end; flex: 0 1 auto; gap: .2rem; padding: 0; }
@@ -110,6 +110,11 @@ button:disabled { opacity: .72; cursor: wait; }
 .form-group > label { display: block; font-weight: 700; margin-bottom: .25rem; }
 .form-group input, .form-group select, .form-group textarea { width: 100%; min-height: 2.85rem; padding: .55rem .68rem; border: 1px solid #6d8195; border-radius: .45rem; color: var(--navy); background: var(--white); }
 .form-group textarea { resize: vertical; }
+.delivery-fields { min-inline-size: 0; margin: .85rem 0 1rem; padding: .75rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.delivery-fields legend { padding-inline: .25rem; font-weight: 700; }
+.delivery-origin { display: flex; align-items: center; gap: .6rem; margin-block: .5rem; }
+.delivery-origin input { flex: none; width: 1rem; min-height: 1rem; height: 1rem; padding: 0; }
+.delivery-origin + .form-group { margin-top: .75rem; }
 .form-note, .photo-tip { color: var(--muted); margin-top: .75rem; }
 .photo-upload-area { padding: .75rem; border: 1px dashed #6d8195; border-radius: .45rem; }
 .photo-upload-placeholder { color: var(--muted); margin-top: .5rem; }
@@ -133,10 +138,10 @@ button:disabled { opacity: .72; cursor: wait; }
 .mobile-cta { position: fixed; z-index: 4; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .5rem .75rem max(.5rem,env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--line); }
 .mobile-cta a { min-height: 2.75rem; display: grid; place-items: center; padding: .25rem; background: var(--coral); color: var(--navy); border-radius: .45rem; font-size: .875rem; font-weight: 750; text-align: center; text-decoration: none; }
 .mobile-cta a:last-child { color: var(--white); background: var(--teal-dark); }
-@media (max-width: 64.999rem) {
+@media (max-width: 69.999rem) {
   html { scroll-padding-bottom: var(--contact-bar-space); }
   body { padding-bottom: var(--contact-bar-space); }
 }
-@media (min-width: 65rem) {
+@media (min-width: 70rem) {
   .mobile-cta { display: none; }
 }
