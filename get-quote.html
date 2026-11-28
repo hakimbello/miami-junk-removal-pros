@@ -90,7 +90,7 @@
                 <option value="Bagged Yard Waste">Light, Bagged Yard Waste</option>
                 <option value="Mattress Removal">Mattress Removal</option>
                 <option value="Property Cleanout">Apartment, Rental, Garage, or Storage Cleanout</option>
-                  <option value="Estate Cleanout">Estate Cleanout</option>
+                <option value="Estate Cleanout">Estate Cleanout</option>
                 <option value="Hoarding Cleanout">Hoarding Cleanout</option>
                 <option value="Airbnb Turnover">Airbnb or Vacation Rental Turnover Cleaning</option>
                 <option value="Apartment Turnover Cleaning">Apartment Turnover Cleaning</option>
@@ -112,7 +112,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="pq-description">Describe What Needs to Be Removed *</label>
+              <label for="pq-description">Describe the work you need *</label>
               <textarea id="pq-description" name="description" rows="4" placeholder="e.g. A sofa and a mattress on the third floor. Elevator access is available." required></textarea>
             </div>
             <div class="form-group">
@@ -133,6 +133,7 @@
               <input type="text" id="pq-access" name="access_notes" placeholder="e.g. 2nd floor walk-up, no elevator, tight hallway, HOA building">
             </div>
             <button type="submit" class="btn-primary quote-submit-btn">Request a Quote</button>
+            <p class="quote-status" data-quote-status role="status"></p>
             <p class="form-note">
               By submitting you agree to be contacted by Miami Junk Removal Pros at the phone number provided. See our <a href="/privacy">Privacy Policy</a>. Or skip the form and text us directly:
               <a href="sms:+13059285773">Text (305) 928-5773</a>
@@ -145,14 +146,14 @@
             <ol class="how-steps">
               <li>
                 <div>
-                  <strong>Submit your photos</strong>
-                  <p>Fill out the form and upload 2–3 photos of your items from different angles.</p>
+                  <strong>Share the job details</strong>
+                  <p>Describe the work and add photos if you have them.</p>
                 </div>
               </li>
               <li>
                 <div>
                   <strong>We review and respond</strong>
-                  <p>Wilder reviews your photos and texts you back a personalized price range.</p>
+                  <p>We review the job details and follow up about a personalized written quote.</p>
                 </div>
               </li>
               <li>
@@ -224,16 +225,11 @@
       reader.readAsDataURL(file);
     });
   });
-  const form = document.querySelector('.photo-quote-form');
-  form.addEventListener('submit', function() {
-    const btn = form.querySelector('.quote-submit-btn');
-    btn.textContent = 'Submitting…';
-    btn.disabled = true;
-  });
-  window.addEventListener('pageshow', function() {
-    const btn = form.querySelector('.quote-submit-btn');
-    btn.textContent = 'Request a Quote';
-    btn.disabled = false;
+  input.form.addEventListener('reset', function() {
+    selection++;
+    placeholder.hidden = false;
+    status.textContent = '';
+    previewGrid.replaceChildren();
   });
 })();
 </script>

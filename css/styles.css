@@ -103,11 +103,6 @@ button:disabled { opacity: .72; cursor: wait; }
 .faq-section details:last-child { border-block-end: 1px solid var(--line); }
 .faq-section summary { padding-block: .8rem; font-weight: 750; }
 .faq-section details > p { padding: 0 1rem 1rem; }
-.table-wrap { max-width: 48rem; overflow-x: auto; margin-block: 1rem; }
-.pricing-table { width: 100%; border-collapse: collapse; text-align: left; }
-.pricing-table th, .pricing-table td { padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
-.pricing-table thead { background: var(--surface); }
-.pricing-table th[scope="row"] { font-weight: 650; }
 
 .quote-wrap { max-width: 42rem; }
 .quote-upload-section { background: var(--surface); }
@@ -123,6 +118,8 @@ button:disabled { opacity: .72; cursor: wait; }
 .preview-name { display: block; overflow-wrap: anywhere; }
 .photo-status { margin-top: .5rem; color: var(--muted); }
 .photo-status:empty { display: none; }
+.quote-status { margin: .75rem 0 0; color: var(--navy); }
+.quote-status:empty { margin: 0; }
 .quote-upload-info-side { display: grid; align-content: start; gap: 1rem; }
 .quote-upload-info-side ol { padding-left: 1.4rem; }
 .quote-upload-info-side li + li { margin-top: .6rem; }

@@ -38,25 +38,79 @@
 
   const track = (name, parameters = {}) => {
     if (typeof window.gtag !== "function") return false;
-    window.gtag("event", name, {
-      page_location: window.location.origin + window.location.pathname,
-      page_path: window.location.pathname,
-      ...parameters,
-    });
-    return true;
+    try {
+      window.gtag("event", name, {
+        page_location: window.location.origin + window.location.pathname,
+        page_path: window.location.pathname,
+        page_referrer: document.referrer ? new URL(document.referrer).origin : "",
+        ...parameters,
+      });
+      return true;
+    } catch {
+      return false;
+    }
   };
 
+  const approvedCategories = new Set(["junk_removal", "property_cleanouts", "commercial_junk_removal", "property_cleaning"]);
   document.addEventListener("click", (event) => {
-    const href = event.target.closest("a")?.getAttribute("href");
+    const link = event.target.closest("a");
+    const href = link?.getAttribute("href");
     if (href?.startsWith("tel:")) track("click_to_call");
     if (href?.startsWith("sms:")) track("click_to_text");
+    const category = link?.closest("[data-service-category]")?.dataset.serviceCategory;
+    if (approvedCategories.has(category)) track("service_category_click", { service_category: category });
   });
 
   leadForms.forEach((form) => {
-    const form_type = form.classList.contains("photo-quote-form") ? "photo_quote" : "quick_quote";
+    const formType = form.classList.contains("photo-quote-form") ? "photo_quote" : "quick_quote";
     const trackStart = () => {
-      if (track("quote_form_start", { form_type })) form.removeEventListener("focusin", trackStart);
+      if (track("quote_form_start", { form_type: formType })) form.removeEventListener("focusin", trackStart);
     };
     form.addEventListener("focusin", trackStart);
+
+    const status = form.querySelector("[data-quote-status]");
+    const button = form.querySelector('button[type="submit"]');
+    if (!status || !button || typeof window.fetch !== "function") return;
+
+    let submitting = false;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submitting || !form.reportValidity()) return;
+
+      submitting = true;
+      button.disabled = true;
+      status.textContent = "Sending your request…";
+      try {
+        const fields = new FormData(form);
+        const response = await fetch(form.action, {
+          method: form.method,
+          headers: { Accept: "application/json" },
+          body: form.enctype === "multipart/form-data" ? fields : new URLSearchParams(fields),
+          signal: window.AbortSignal?.timeout?.(45000),
+        });
+
+        if (!response.ok) {
+          if (response.status >= 500) throw new Error("Submission confirmation unavailable");
+          status.textContent = response.status === 429
+            ? "The form is temporarily busy. Please wait and try again, or text us a photo."
+            : "Your request was rejected. Check your details and photos, or call or text us for a quote.";
+          return;
+        }
+
+        const result = await response.json();
+        if (result?.error || result?.errors?.length || result?.ok === false ||
+            (result?.ok !== true && typeof result?.next !== "string")) {
+          throw new Error("Submission confirmation unavailable");
+        }
+        form.reset();
+        status.textContent = "We received your request and will contact you about your quote.";
+        track("generate_lead", { form_type: formType });
+      } catch {
+        status.textContent = "We couldn’t confirm receipt. Your details are still here. Call or text us to check before resending.";
+      } finally {
+        button.disabled = false;
+        submitting = false;
+      }
+    });
   });
 })();
