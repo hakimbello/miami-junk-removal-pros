@@ -35,7 +35,7 @@
 
   const track = (name, value) => {
     try {
-      window.siteAnalytics?.track(name, value);
+      return window.siteAnalytics?.track(name, value);
     } catch {
       // Keep quote and navigation behavior independent of analytics.
     }
@@ -97,7 +97,10 @@
 
     // Keep the existing form_type values for analytics reports.
     const formType = form.classList.contains("quote-detail-form") ? "photo_quote" : "quick_quote";
-    form.addEventListener("focusin", () => track("quote_form_start", formType), { once: true });
+    const trackStart = () => {
+      if (track("quote_form_start", formType)) form.removeEventListener("focusin", trackStart);
+    };
+    form.addEventListener("focusin", trackStart);
 
     const status = form.querySelector("[data-quote-status]");
     const button = form.querySelector('button[type="submit"]');

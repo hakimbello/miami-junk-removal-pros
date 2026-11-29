@@ -108,11 +108,13 @@
 
         <h2>6. Your Choices and Privacy Requests</h2>
         <h3 id="analytics-preferences">Analytics preferences</h3>
-        <p>Analytics is optional and off by default. You can change your choice here at any time. Your choice is saved in this browser and does not affect quote requests.</p>
+        <p>Analytics is optional and off by default. You can change your choice here at any time. Declining stops future analytics collection on this browser. Your choice does not affect quote requests.</p>
         <div data-analytics-settings hidden>
           <p role="status"></p>
-          <button type="button" class="btn btn-primary" data-analytics-choice="allow">Allow analytics</button>
-          <button type="button" class="btn btn-primary" data-analytics-choice="decline">Decline analytics</button>
+          <div class="analytics-consent-actions">
+            <button type="button" class="btn-secondary" data-analytics-choice="allow">Accept</button>
+            <button type="button" class="btn-secondary" data-analytics-choice="decline">Decline</button>
+          </div>
         </div>
         <p>You can ask us to:</p>
         <ul>

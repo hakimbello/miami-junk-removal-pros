@@ -13,14 +13,19 @@
 
   const browserOptOut = navigator.globalPrivacyControl === true ||
     navigator.doNotTrack === "1" || window.doNotTrack === "1";
-  function hasPreference() {
+  function readPreference() {
     try {
-      return !browserOptOut && localStorage.getItem(preferenceKey) === "allow";
+      const saved = localStorage.getItem(preferenceKey);
+      return saved === "allow" || saved === "decline" ? saved : null;
     } catch {
-      return false;
+      return null;
     }
   }
-  let optedIn = hasPreference();
+  let preference = readPreference();
+  let optedIn = false;
+  let collectionReady = false;
+  let pageViewQueued = false;
+  let renderPreference = () => {};
 
   function googleCommand() {
     dataLayer.push(arguments);
@@ -35,16 +40,24 @@
     });
   }
 
-  function revokeConsent() {
-    optedIn = false;
-    window[disableKey] = true;
-    setConsent("update", false);
+  function queuePageView() {
+    if (!optedIn || pageViewQueued || document.readyState === "loading") return;
+    pageViewQueued = true;
+    dataLayer.push({ ...page, event: "analytics_page_view" });
   }
 
-  // Keep the published GA4 configuration off until the reviewed GTM version
-  // explicitly enables collection during Consent Initialization.
+  function applyPreference(choice) {
+    preference = choice;
+    optedIn = !browserOptOut && preference === "allow";
+    window[disableKey] = !(collectionReady && optedIn);
+    setConsent("update", optedIn);
+    queuePageView();
+    renderPreference();
+  }
+
+  // The reviewed GTM container must register readiness before GA4 can send.
   window[disableKey] = true;
-  setConsent("default", optedIn);
+  setConsent("default", false);
   googleCommand("set", {
     ...page,
     send_page_view: false,
@@ -54,12 +67,13 @@
 
   window.siteAnalytics = {
     enableCollection() {
-      if (optedIn && hasPreference()) window[disableKey] = false;
+      collectionReady = true;
+      window[disableKey] = !optedIn;
     },
     track(event, value) {
+      if (!optedIn) return false;
       const message = { ...page, event };
       switch (event) {
-        case "analytics_page_view":
         case "click_to_call":
         case "click_to_text":
           break;
@@ -76,41 +90,72 @@
           return;
       }
       dataLayer.push(message);
+      return true;
     },
   };
 
   dataLayer.push(page);
+  if (preference && !browserOptOut) applyPreference(preference);
 
+  function syncPreference() {
+    const saved = readPreference();
+    if (saved !== preference) applyPreference(saved);
+  }
   window.addEventListener("storage", (event) => {
-    if ((event.key === preferenceKey || event.key === null) && optedIn && !hasPreference()) revokeConsent();
+    if (event.key === preferenceKey || event.key === null) syncPreference();
   });
   window.addEventListener("pageshow", (event) => {
-    if (event.persisted && optedIn && !hasPreference()) revokeConsent();
+    if (event.persisted) syncPreference();
   });
 
   document.addEventListener("DOMContentLoaded", () => {
-    window.siteAnalytics.track("analytics_page_view");
+    queuePageView();
     const settings = document.querySelector("[data-analytics-settings]");
-    if (!settings) return;
+    const spanish = document.documentElement.lang === "es";
+    const panel = document.createElement("section");
+    panel.className = "analytics-consent";
+    panel.setAttribute("aria-labelledby", "analytics-consent-title");
+    panel.hidden = true;
+    panel.innerHTML = `
+      <h2 id="analytics-consent-title">${spanish ? "Preferencias de analítica" : "Analytics preferences"}</h2>
+      <p>${spanish ? "La analítica es opcional y nos ayuda a mejorar el sitio." : "Optional analytics helps us improve this website."}
+        <a href="/privacy#analytics-preferences">${spanish ? "Política de privacidad" : "Privacy policy"}</a>
+      </p>
+      <div class="analytics-consent-actions">
+        <button type="button" class="btn-secondary" data-analytics-choice="allow">${spanish ? "Aceptar" : "Accept"}</button>
+        <button type="button" class="btn-secondary" data-analytics-choice="decline">${spanish ? "Rechazar" : "Decline"}</button>
+      </div>`;
+    const main = document.querySelector("main");
+    if (settings) {
+      settings.hidden = false;
+      settings.querySelector('[data-analytics-choice="allow"]').disabled = browserOptOut;
+    } else if (main) {
+      main.before(panel);
+    }
 
-    const status = settings.querySelector("[role=status]");
-    const allow = settings.querySelector('[data-analytics-choice="allow"]');
-    status.textContent = browserOptOut ? "Analytics is off because of your browser privacy preference."
-      : optedIn ? "Analytics is allowed." : "Analytics is off.";
-    allow.disabled = browserOptOut;
-    settings.hidden = false;
+    let storageUnavailable = false;
+    renderPreference = () => {
+      if (panel.contains(document.activeElement) && preference) main?.focus({ preventScroll: true });
+      panel.hidden = browserOptOut || preference !== null;
+      const status = settings?.querySelector("[role=status]");
+      if (status) {
+        status.textContent = browserOptOut ? "Analytics is off because of your browser privacy preference."
+          : optedIn ? "Analytics is allowed." : "Analytics is off.";
+        if (storageUnavailable) status.textContent += " Your browser could not save this choice for future visits.";
+      }
+    };
+    renderPreference();
 
-    settings.addEventListener("click", (event) => {
+    (settings || panel).addEventListener("click", (event) => {
       const choice = event.target.closest("[data-analytics-choice]")?.dataset.analyticsChoice;
-      if (!choice || (choice === "allow" && browserOptOut)) return;
-      if (choice === "decline") revokeConsent();
+      if ((choice !== "allow" && choice !== "decline") || (choice === "allow" && browserOptOut)) return;
       try {
         localStorage.setItem(preferenceKey, choice);
+        storageUnavailable = false;
       } catch {
-        status.textContent = "Analytics is off. Your browser could not save the preference.";
-        return;
+        storageUnavailable = true;
       }
-      window.location.reload();
+      applyPreference(choice);
     });
   });
 })();
