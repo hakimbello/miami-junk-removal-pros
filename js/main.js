@@ -33,9 +33,9 @@
   const leadForms = document.querySelectorAll(".quote-form, .quote-detail-form");
   const requestedService = new URLSearchParams(window.location.search).get("service");
 
-  const track = (name, value) => {
+  const track = (name) => {
     try {
-      return window.siteAnalytics?.track(name, value);
+      window.siteAnalytics?.(name);
     } catch {
       // Keep quote and navigation behavior independent of analytics.
     }
@@ -46,8 +46,6 @@
     const href = link?.getAttribute("href");
     if (href?.startsWith("tel:")) track("click_to_call");
     if (href?.startsWith("sms:")) track("click_to_text");
-    const category = link?.closest("[data-service-category]")?.dataset.serviceCategory;
-    if (category) track("service_category_click", category);
   });
 
   leadForms.forEach((form) => {
@@ -95,13 +93,6 @@
       updateDeliveryFields();
     }
 
-    // Keep the existing form_type values for analytics reports.
-    const formType = form.classList.contains("quote-detail-form") ? "photo_quote" : "quick_quote";
-    const trackStart = () => {
-      if (track("quote_form_start", formType)) form.removeEventListener("focusin", trackStart);
-    };
-    form.addEventListener("focusin", trackStart);
-
     const status = form.querySelector("[data-quote-status]");
     const button = form.querySelector('button[type="submit"]');
     if (!status || !button || typeof window.fetch !== "function") return;
@@ -137,7 +128,7 @@
         }
         form.reset();
         status.textContent = "We received your request and will contact you about your quote.";
-        track("generate_lead", formType);
+        track("generate_lead");
       } catch {
         status.textContent = "We couldn’t confirm receipt. Your details are still here. Call or text us to check before resending.";
       } finally {

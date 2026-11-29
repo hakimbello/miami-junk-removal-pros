@@ -1,15 +1,8 @@
 (function () {
-  const dataLayer = window.dataLayer = window.dataLayer || [];
-  const disableKey = "ga-disable-G-J8TXKXYSYE";
+  const measurementId = "G-J8TXKXYSYE";
+  const disableKey = `ga-disable-${measurementId}`;
   const preferenceKey = "site-analytics-preference";
-  const canonical = new URL(document.querySelector('link[rel="canonical"]').href);
-  const page = {
-    page_location: canonical.origin + canonical.pathname,
-    page_path: canonical.pathname,
-    page_referrer: "",
-  };
-  const formTypes = new Set(["quick_quote", "photo_quote"]);
-  const serviceCategories = new Set(["junk_removal", "property_cleanouts", "commercial_junk_removal", "property_cleaning", "local_delivery"]);
+  const trackedEvents = new Set(["click_to_call", "click_to_text", "generate_lead"]);
 
   const browserOptOut = navigator.globalPrivacyControl === true ||
     navigator.doNotTrack === "1" || window.doNotTrack === "1";
@@ -23,16 +16,35 @@
   }
   let preference = readPreference();
   let optedIn = false;
-  let collectionReady = false;
-  let pageViewQueued = false;
+  let tagScript;
+  let tagLoaded = false;
+  let configured = false;
+  const pendingEvents = [];
   let renderPreference = () => {};
+  window[disableKey] = true;
 
-  function googleCommand() {
-    dataLayer.push(arguments);
+  function pageLocation() {
+    const url = new URL(document.querySelector('link[rel="canonical"]').href);
+    const query = new URLSearchParams(window.location.search);
+    // Only accept short campaign labels. Raw URL paths, queries, and fragments
+    // are never copied from the browser location or referrer.
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_id"]) {
+      const value = query.get(key);
+      if (value && value.length <= 64 && /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/i.test(value) &&
+          value.replace(/\D/g, "").length <= 6) url.searchParams.set(key, value);
+    }
+    return url.href;
+  }
+
+  const referrerOrigin = /^https?:\/\//.test(document.referrer) ? new URL(document.referrer).origin : "";
+  const pageContext = { page_location: pageLocation(), page_referrer: referrerOrigin };
+
+  function sendEvent(event) {
+    window.gtag("event", event, pageContext);
   }
 
   function setConsent(command, allowed) {
-    googleCommand("consent", command, {
+    window.gtag("consent", command, {
       analytics_storage: allowed ? "granted" : "denied",
       ad_storage: "denied",
       ad_user_data: "denied",
@@ -40,62 +52,75 @@
     });
   }
 
-  function queuePageView() {
-    if (!optedIn || pageViewQueued || document.readyState === "loading") return;
-    pageViewQueued = true;
-    dataLayer.push({ ...page, event: "analytics_page_view" });
+  function startCollection() {
+    window[disableKey] = false;
+    setConsent("update", true);
+    if (!configured) {
+      configured = true;
+      window.gtag("js", new Date());
+      window.gtag("config", measurementId, {
+        ...pageContext,
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+      sendEvent("page_view");
+    }
+    for (const event of pendingEvents.splice(0)) sendEvent(event);
+  }
+
+  function loadGoogleTag() {
+    if (tagScript) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    setConsent("default", false);
+    window.gtag("set", {
+      ...pageContext,
+      send_page_view: false,
+      ads_data_redaction: true,
+      url_passthrough: false,
+    });
+
+    tagScript = document.createElement("script");
+    tagScript.async = true;
+    tagScript.referrerPolicy = "no-referrer";
+    tagScript.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    tagScript.addEventListener("load", () => {
+      tagLoaded = true;
+      if (optedIn) startCollection();
+    });
+    tagScript.addEventListener("error", () => {
+      tagScript.remove();
+      tagScript = undefined;
+      pendingEvents.length = 0;
+    });
+    document.head.append(tagScript);
   }
 
   function applyPreference(choice) {
     preference = choice;
-    optedIn = !browserOptOut && preference === "allow";
-    window[disableKey] = !(collectionReady && optedIn);
-    setConsent("update", optedIn);
-    queuePageView();
+    const allowed = !browserOptOut && choice === "allow";
+    if (allowed !== optedIn) {
+      optedIn = allowed;
+      if (optedIn) {
+        if (tagLoaded) startCollection();
+        else loadGoogleTag();
+      } else {
+        window[disableKey] = true;
+        pendingEvents.length = 0;
+        if (tagLoaded) setConsent("update", false);
+      }
+    }
     renderPreference();
   }
 
-  // The reviewed GTM container must register readiness before GA4 can send.
-  window[disableKey] = true;
-  setConsent("default", false);
-  googleCommand("set", {
-    ...page,
-    send_page_view: false,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  });
-
-  window.siteAnalytics = {
-    enableCollection() {
-      collectionReady = true;
-      window[disableKey] = !optedIn;
-    },
-    track(event, value) {
-      if (!optedIn) return false;
-      const message = { ...page, event };
-      switch (event) {
-        case "click_to_call":
-        case "click_to_text":
-          break;
-        case "quote_form_start":
-        case "generate_lead":
-          if (!formTypes.has(value)) return;
-          message.form_type = value;
-          break;
-        case "service_category_click":
-          if (!serviceCategories.has(value)) return;
-          message.service_category = value;
-          break;
-        default:
-          return;
-      }
-      dataLayer.push(message);
-      return true;
-    },
+  window.siteAnalytics = (event) => {
+    if (!optedIn || !trackedEvents.has(event)) return;
+    if (configured) sendEvent(event);
+    else if (tagScript) pendingEvents.push(event);
   };
 
-  dataLayer.push(page);
-  if (preference && !browserOptOut) applyPreference(preference);
+  applyPreference(preference);
 
   function syncPreference() {
     const saved = readPreference();
@@ -109,7 +134,6 @@
   });
 
   document.addEventListener("DOMContentLoaded", () => {
-    queuePageView();
     const settings = document.querySelector("[data-analytics-settings]");
     const spanish = document.documentElement.lang === "es";
     const panel = document.createElement("section");
