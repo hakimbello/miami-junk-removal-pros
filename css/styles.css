@@ -1,8 +1,22 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 750;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
   --navy: #10263f;
   --coral: #ff7849;
   --coral-hover: #ff916e;
-  --teal: #0f766e;
   --teal-dark: #0b5d57;
   --surface: #f5f7fa;
   --white: #fff;
@@ -44,6 +58,9 @@ p:last-child { margin-bottom: 0; }
 .main-nav .nav-quote { background: var(--coral); border-radius: .45rem; justify-content: center; padding-inline: .9rem; }
 .main-nav .nav-quote:hover { background: var(--coral-hover); }
 .main-nav.nav-ready:not(.open) { display: none; }
+@media (max-width: 69.999rem) and (scripting: enabled) {
+  .main-nav:not(.open) { display: none; }
+}
 @media (min-width: 70rem) {
   .header-inner { flex-wrap: nowrap; }
   .menu-toggle { display: none; }
@@ -97,8 +114,7 @@ button:disabled { opacity: .72; cursor: wait; }
 .real-jobs figure { margin: 0; min-width: 0; }
 .real-jobs img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius); }
 .real-jobs figcaption { margin-top: .35rem; color: var(--muted); font-weight: 650; overflow-wrap: anywhere; }
-.before-after { max-width: 50rem; }
-.job-gallery { max-width: 50rem; }
+.before-after, .job-gallery { max-width: 50rem; }
 .faq-section details { border-block-start: 1px solid var(--line); }
 .faq-section details:last-child { border-block-end: 1px solid var(--line); }
 .faq-section summary { padding-block: .8rem; font-weight: 750; }
