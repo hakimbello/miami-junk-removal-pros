@@ -42,56 +42,64 @@
   };
 
   document.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
-    const href = link?.getAttribute("href");
-    if (href?.startsWith("tel:")) track("click_to_call");
-    if (href?.startsWith("sms:")) track("click_to_text");
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const url = new URL(link.href);
+    if (url.protocol === "tel:") track("click_to_call");
+    else if (url.protocol === "sms:") track("click_to_text");
+    else if (url.origin === window.location.origin &&
+        (url.pathname === "/get-quote" || (url.pathname === "/" && url.hash === "#quote-request"))) {
+      track("quote_cta_click");
+    }
   });
+
+  const descriptionHelp = {
+    cleaning: "Include the property size or room count, its condition and the rooms or tasks that need cleaning.",
+    commercial: "List the items, their approximate volume and any loading restrictions. Include each site or preferred work window if you need multiple pickups.",
+    delivery: "Describe the items, quantity and approximate weight. Include any other stops, loading rules or old furniture to remove.",
+  };
 
   leadForms.forEach((form) => {
     const service = form.elements.service;
     const deliveryFields = form.querySelector("[data-delivery-fields]");
-    if (service && deliveryFields) {
-      const deliveryOptions = [...service.querySelectorAll("[data-delivery]")];
-      deliveryOptions.forEach((option) => { option.disabled = false; });
+    const commercialFields = form.querySelector("[data-commercial-fields]");
+    const location = form.querySelector("[data-service-location]");
+    const locationLabel = form.querySelector("[data-service-location-label]");
+    const help = form.querySelector("[data-quote-description-help]");
+    const access = form.querySelector("[data-quote-access]");
+    const accessLabel = form.querySelector("[data-quote-access-label]");
+    const initialHelp = help.textContent;
+    const initialLocation = location.placeholder;
+    const initialLocationLabel = locationLabel.textContent;
+    const initialAccess = access?.placeholder;
+    const initialAccessLabel = accessLabel?.textContent;
 
-      if (service.id === "pq-service") {
-        const preselected = deliveryOptions.find((option) => option.dataset.quoteKey === requestedService);
-        if (preselected) service.value = preselected.value;
-        if (requestedService === "commercial") service.value = "Commercial Junk Removal";
-      }
-
-      const location = form.querySelector("[data-service-location]");
-      const locationLabel = form.querySelector("[data-service-location-label]");
-      const description = form.querySelector("[data-delivery-description]");
-      const descriptionLabel = form.querySelector("[data-delivery-description-label]");
-      const access = form.querySelector("[data-delivery-access]");
-      const accessLabel = form.querySelector("[data-delivery-access-label]");
-      const originalLocationLabel = locationLabel.textContent;
-      const originalLocationPlaceholder = location.placeholder;
-      const originalDescriptionLabel = descriptionLabel?.textContent;
-      const originalDescriptionPlaceholder = description.placeholder;
-      const originalDescriptionRequired = description.required;
-      const originalAccessLabel = accessLabel?.textContent;
-      const originalAccessPlaceholder = access?.placeholder;
-
-      const updateDeliveryFields = () => {
-        const delivery = service.selectedOptions[0]?.hasAttribute("data-delivery") === true;
-        deliveryFields.hidden = deliveryFields.disabled = !delivery;
-        locationLabel.textContent = delivery ? "Business pickup location or ZIP code" : originalLocationLabel;
-        location.placeholder = delivery ? "Store or warehouse address or ZIP code" : originalLocationPlaceholder;
-        description.required = delivery || originalDescriptionRequired;
-        description.placeholder = delivery ? "Item, quantity, approximate weight, and any other stops" : originalDescriptionPlaceholder;
-        if (descriptionLabel) descriptionLabel.textContent = delivery ? "Describe the items and any additional stops" : originalDescriptionLabel;
-        if (accessLabel) accessLabel.textContent = delivery ? "Pickup and delivery access (optional)" : originalAccessLabel;
-        if (access) access.placeholder = delivery ? "Stairs, elevator, dock, or loading access at either stop" : originalAccessPlaceholder;
-      };
-
-      service.addEventListener("change", updateDeliveryFields);
-      form.addEventListener("reset", () => queueMicrotask(updateDeliveryFields));
-      window.addEventListener("pageshow", updateDeliveryFields);
-      updateDeliveryFields();
+    const options = [...service.options];
+    options.filter((option) => option.dataset.quoteType === "delivery").forEach((option) => {
+      option.disabled = false;
+    });
+    if (service.id === "pq-service" && requestedService) {
+      const choice = options.find((option) => option.dataset.quoteKey === requestedService);
+      if (choice) service.value = choice.value;
     }
+
+    const updateServiceFields = () => {
+      const mode = service.selectedOptions[0]?.dataset.quoteType;
+      const isDelivery = mode === "delivery";
+      deliveryFields.hidden = deliveryFields.disabled = !isDelivery;
+      commercialFields.hidden = commercialFields.disabled = mode !== "commercial";
+      locationLabel.textContent = isDelivery ? "Business Pickup Address or ZIP Code (required)" : initialLocationLabel;
+      location.placeholder = isDelivery ? "Store or warehouse address or ZIP code" : initialLocation;
+      help.textContent = descriptionHelp[mode] || initialHelp;
+      if (access && accessLabel) {
+        accessLabel.textContent = isDelivery ? "Pickup and delivery access (optional)" : initialAccessLabel;
+        access.placeholder = isDelivery ? "Stairs, elevator, dock, or loading access at either stop" : initialAccess;
+      }
+    };
+    service.addEventListener("change", updateServiceFields);
+    form.addEventListener("reset", () => queueMicrotask(updateServiceFields));
+    window.addEventListener("pageshow", updateServiceFields);
+    updateServiceFields();
 
     const status = form.querySelector("[data-quote-status]");
     const button = form.querySelector('button[type="submit"]');

@@ -113,7 +113,8 @@
   <p class="hero-label">Miami-Dade &amp; Broward</p>
   <h1>Junk Removal &amp; Property Cleanouts in Miami</h1>
   <p class="hero-sub">Furniture removal, estate cleanouts, apartment cleanouts, and commercial junk removal throughout Miami-Dade and Broward. Text us a photo for a personalized quote.</p>
-  <div class="hero-ctas"><a class="btn-primary" href="sms:+13059285773">Text a Photo for a Free Quote</a> <a class="btn-secondary" href="tel:+13059285773">Call (305) 928-5773</a></div>
+  <div class="hero-ctas"><a class="btn-primary" href="sms:+13059285773">Text a Photo for a Quote</a> <a class="btn-secondary" href="tel:+13059285773">Call (305) 928-5773</a></div>
+  <p><a href="#quote-request">Request a written quote</a> · <a href="/pricing">What affects pricing</a></p>
   <p class="hero-note">Black-owned and Haitian-owned. Open daily, 7 a.m.–7 p.m. Same-day pickup subject to availability.</p>
 </div></section>
 <section class="section" id="services">
@@ -187,22 +188,18 @@
 </section>
 <section class="section section-light">
   <div class="container">
-    <h2>Request a quote</h2>
+    <h2 id="quote-request" tabindex="-1">Request a quote</h2>
     <div class="quote-wrap"><form class="quote-form" action="https://formspree.io/f/xwvdblkd" method="POST">
               <div class="form-group">
-                <label for="name">Your Name</label>
+                <label for="name">Your Name (required)</label>
                 <input type="text" id="name" name="name" placeholder="First and last name" autocomplete="name" required>
               </div>
               <div class="form-group">
-                <label for="phone">Phone Number</label>
+                <label for="phone">Phone Number We Can Reach You At (required)</label>
                 <input type="tel" id="phone" name="phone" placeholder="(305) 000-0000" autocomplete="tel" required>
               </div>
               <div class="form-group">
-                <label data-service-location-label for="address">Service Address or City</label>
-                <input data-service-location type="text" id="address" name="address" placeholder="e.g. Miami Beach, Hialeah, Coral Gables" required>
-              </div>
-              <div class="form-group">
-                <label for="service">Service Needed</label>
+                <label for="service">Service (required)</label>
                 <select id="service" name="service" required>
                   <option value="" disabled selected>Select a service...</option>
                   <option value="Junk Removal">Junk Removal</option>
@@ -212,56 +209,72 @@
                   <option value="Bagged Yard Waste">Light, Bagged Yard Waste</option>
                   <option value="Property Cleanout">Apartment, Rental, Garage, or Storage Cleanout</option>
                   <option value="Estate Cleanout">Estate Cleanout</option>
-                  <option value="Airbnb Turnover">Airbnb or Vacation Rental Turnover Cleaning</option>
-                  <option value="Apartment Turnover Cleaning">Apartment Turnover Cleaning</option>
+                  <option data-quote-type="cleaning" value="Airbnb Turnover">Airbnb or Vacation Rental Turnover Cleaning</option>
+                  <option data-quote-type="cleaning" value="Apartment Turnover Cleaning">Apartment Turnover Cleaning</option>
                   <option value="Mattress Removal">Mattress Removal</option>
                   <option value="Hoarding Cleanout">Hoarding Cleanout</option>
-                  <option value="Move Out Cleaning">Move Out Cleaning</option>
-                  <option value="Commercial Junk Removal">Commercial Junk Removal</option>
-                  <option data-delivery disabled value="Furniture pickup and delivery" data-quote-key="furniture-delivery">Furniture pickup and delivery</option>
-                <option data-delivery disabled value="Marketplace furniture pickup from businesses" data-quote-key="marketplace-delivery">Marketplace furniture pickup from businesses</option>
-                <option data-delivery disabled value="Furniture store pickup and delivery" data-quote-key="store-delivery">Furniture store pickup and delivery</option>
-                <option data-delivery disabled value="Local commercial merchandise delivery" data-quote-key="merchandise-delivery">Local commercial merchandise delivery</option>
-                <option data-delivery disabled value="Scheduled business courier services" data-quote-key="courier-routes">Scheduled business courier services</option>
-                <option data-delivery disabled value="Furniture delivery with old furniture removal" data-quote-key="delivery-haul-away">Furniture delivery with old furniture removal</option>
+                  <option data-quote-type="cleaning" value="Move Out Cleaning">Move Out Cleaning</option>
+                  <option data-quote-type="commercial" data-quote-key="commercial" value="Commercial Junk Removal">Commercial Junk Removal</option>
+                  <option data-quote-type="delivery" disabled value="Furniture pickup and delivery" data-quote-key="furniture-delivery">Furniture pickup and delivery</option>
+                <option data-quote-type="delivery" disabled value="Marketplace furniture pickup from businesses" data-quote-key="marketplace-delivery">Marketplace furniture pickup from businesses</option>
+                <option data-quote-type="delivery" disabled value="Furniture store pickup and delivery" data-quote-key="store-delivery">Furniture store pickup and delivery</option>
+                <option data-quote-type="delivery" disabled value="Local commercial merchandise delivery" data-quote-key="merchandise-delivery">Local commercial merchandise delivery</option>
+                <option data-quote-type="delivery" disabled value="Scheduled business courier services" data-quote-key="courier-routes">Scheduled business courier services</option>
+                <option data-quote-type="delivery" disabled value="Furniture delivery with old furniture removal" data-quote-key="delivery-haul-away">Furniture delivery with old furniture removal</option>
                 <option value="Other">Other</option>
                 </select>
               <noscript><p>For furniture or business delivery quotes, <a href="sms:+13059285773">text (305) 928-5773</a>.</p></noscript>
-              <fieldset class="delivery-fields" data-delivery-fields disabled hidden>
-                <legend>Delivery details</legend>
-                <p>Pickup must be at a store, warehouse, or other business location. Add other stops in the job description.</p>
-                <div class="form-group">
-                  <label for="delivery-location">Delivery location or ZIP code</label>
-                  <input id="delivery-location" name="delivery_location" required>
-                </div>
-                <div class="form-group">
-                  <label for="delivery-dimensions">Approximate item dimensions</label>
-                  <input id="delivery-dimensions" name="item_dimensions" required placeholder="Length × width × height">
-                </div>
-                <label class="delivery-origin" for="delivery-business-pickup"><input id="delivery-business-pickup" type="checkbox" name="business_pickup" value="Yes" required> Pickup is at a business location</label>
-                <div class="form-group">
-                  <label for="delivery-access">Pickup and delivery access <small>(optional)</small></label>
-                  <input id="delivery-access" name="access_notes" placeholder="Stairs, elevator, dock, or loading access at either stop">
-                </div>
-                <div class="form-group">
-                  <label for="delivery-date">Preferred date or schedule <small>(optional)</small></label>
-                  <input id="delivery-date" name="preferred_date" placeholder="Date or recurring days">
-                </div>
-              </fieldset>
               </div>
               <div class="form-group">
-                <label data-delivery-description-label for="message">Describe what needs to be removed (optional)</label>
-                <textarea data-delivery-description id="message" name="message" placeholder="e.g. Old couch, mattress, and 3 bags of junk in a 2nd floor apartment" rows="3"></textarea>
+                <label data-service-location-label for="address">Job Address, City or ZIP Code (required)</label>
+                <input data-service-location type="text" id="address" name="address" placeholder="Address, city or ZIP code" required>
+              </div>
+            <fieldset class="quote-fields" data-delivery-fields disabled hidden>
+              <legend>Delivery details</legend>
+              <p>Pickup must be at a store, warehouse, or other business location. Include any additional stops in the description.</p>
+              <div class="form-group">
+                <label for="delivery-location">Drop-off address or ZIP code (required)</label>
+                <input id="delivery-location" name="delivery_location" required>
+              </div>
+              <div class="form-group">
+                <label for="delivery-dimensions">Approximate item dimensions (required)</label>
+                <input id="delivery-dimensions" name="item_dimensions" required placeholder="Length × width × height">
+              </div>
+              <label class="delivery-origin" for="delivery-business-pickup"><input id="delivery-business-pickup" type="checkbox" name="business_pickup" value="Yes" required> Pickup is at a business location</label>
+              <div class="form-group">
+                <label for="delivery-access">Pickup and delivery access <small>(optional)</small></label>
+                <input id="delivery-access" name="access_notes" placeholder="Stairs, elevator, dock, or loading access at either stop">
+              </div>
+              <div class="form-group">
+                <label for="delivery-date">Preferred date or schedule <small>(optional)</small></label>
+                <input id="delivery-date" name="preferred_date" placeholder="Date or recurring days">
+              </div>
+            </fieldset>
+            <fieldset class="quote-fields" data-commercial-fields disabled hidden>
+              <legend>Business details (optional)</legend>
+              <div class="form-group">
+                <label for="business-name">Business or property name</label>
+                <input id="business-name" name="business_name" autocomplete="organization">
+              </div>
+              <div class="form-group">
+                <label for="service-frequency">Recurring pickup frequency</label>
+                <input id="service-frequency" name="service_frequency" placeholder="For example, weekly or monthly">
+              </div>
+            </fieldset>
+              <div class="form-group">
+                <label for="message">Describe the work (required)</label>
+                <textarea id="message" name="message" rows="3" aria-describedby="message-help" required></textarea>
+                <p class="form-note" id="message-help" data-quote-description-help>List the items and approximate quantity or volume. Include stairs, elevator access and any loading or parking restrictions.</p>
               </div>
               <div class="quote-photo-sms">
                 <h3>Have Photos of Your Items?</h3>
-                <p>Text us 2–3 photos of your items for a more accurate quote.</p>
-                <a class="btn-secondary" href="sms:+13059285773">Text Your Photos</a>
-                <p class="form-note">Photos are optional. You may continue submitting your quote request below.</p>
+                <p>Text 2–3 photos, the pickup location, any stairs or elevator details, parking or loading restrictions, and your preferred pickup window.</p>
+                <a class="btn-secondary" href="sms:+13059285773">Text a Photo for a Quote</a>
+                <p class="form-note">Photos are optional. We confirm scope and access before issuing a written quote.</p>
               </div>
               <button type="submit" class="btn-primary">Request a Quote</button>
               <p class="quote-status" data-quote-status role="status"></p>
-              <p class="form-note">See our <a href="/privacy">Privacy Policy</a>. Or text us directly: <a href="sms:+13059285773">📱 (305) 928-5773</a> | Available 7AM–7PM, 7 days a week</p>
+              <p class="form-note">By submitting, you agree to be contacted about your quote at the phone number provided. See our <a href="/privacy">Privacy Policy</a>. Or text us directly: <a href="sms:+13059285773">📱 (305) 928-5773</a> | Available 7AM–7PM, 7 days a week</p>
             </form></div>
   </div>
 </section>

@@ -2,7 +2,7 @@
   const measurementId = "G-J8TXKXYSYE";
   const disableKey = `ga-disable-${measurementId}`;
   const preferenceKey = "site-analytics-preference";
-  const trackedEvents = new Set(["click_to_call", "click_to_text", "generate_lead"]);
+  const trackedEvents = new Set(["click_to_call", "click_to_text", "quote_cta_click", "generate_lead"]);
 
   const browserOptOut = navigator.globalPrivacyControl === true ||
     navigator.doNotTrack === "1" || window.doNotTrack === "1";

@@ -54,7 +54,11 @@
     <div class="container">
       <p class="hero-label">Miami-Dade &amp; Broward</p>
       <h1>Request a Quote</h1>
-      <p class="hero-sub">Share your job details so we can assess scope, access, and availability before preparing an estimate. You can also text us photos.</p>
+      <p class="hero-sub">Share your job details so we can confirm scope and availability for a written quote.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="sms:+13059285773">Text a Photo for a Quote</a>
+        <a class="btn-secondary" href="tel:+13059285773">Call (305) 928-5773</a>
+      </div>
     </div>
   </section>
   <section class="content-section quote-detail-section">
@@ -69,19 +73,15 @@
             method="POST"
           >
             <div class="form-group">
-              <label for="pq-name">Your Name *</label>
+              <label for="pq-name">Your Name (required)</label>
               <input type="text" id="pq-name" name="name" placeholder="First and last name" autocomplete="name" required>
             </div>
             <div class="form-group">
-              <label for="pq-phone">Phone Number *</label>
+              <label for="pq-phone">Phone Number We Can Reach You At (required)</label>
               <input type="tel" id="pq-phone" name="phone" placeholder="(305) 000-0000" autocomplete="tel" required>
             </div>
             <div class="form-group">
-              <label data-service-location-label for="pq-address">Service Address or City *</label>
-              <input data-service-location type="text" id="pq-address" name="address" placeholder="e.g. 123 Main St, Miami Beach or Hialeah" required>
-            </div>
-            <div class="form-group">
-              <label for="pq-service">Service Type *</label>
+              <label for="pq-service">Service (required)</label>
               <select id="pq-service" name="service" required>
                 <option value="" disabled selected>Select what you need...</option>
                 <option value="Junk Removal">Junk Removal</option>
@@ -93,37 +93,52 @@
                 <option value="Property Cleanout">Apartment, Rental, Garage, or Storage Cleanout</option>
                 <option value="Estate Cleanout">Estate Cleanout</option>
                 <option value="Hoarding Cleanout">Hoarding Cleanout</option>
-                <option value="Airbnb Turnover">Airbnb or Vacation Rental Turnover Cleaning</option>
-                <option value="Apartment Turnover Cleaning">Apartment Turnover Cleaning</option>
-                <option value="Move Out Cleaning">Move Out Cleaning</option>
-                <option value="Commercial Junk Removal">Commercial Junk Removal</option>
-                <option data-delivery disabled value="Furniture pickup and delivery" data-quote-key="furniture-delivery">Furniture pickup and delivery</option>
-                <option data-delivery disabled value="Marketplace furniture pickup from businesses" data-quote-key="marketplace-delivery">Marketplace furniture pickup from businesses</option>
-                <option data-delivery disabled value="Furniture store pickup and delivery" data-quote-key="store-delivery">Furniture store pickup and delivery</option>
-                <option data-delivery disabled value="Local commercial merchandise delivery" data-quote-key="merchandise-delivery">Local commercial merchandise delivery</option>
-                <option data-delivery disabled value="Scheduled business courier services" data-quote-key="courier-routes">Scheduled business courier services</option>
-                <option data-delivery disabled value="Furniture delivery with old furniture removal" data-quote-key="delivery-haul-away">Furniture delivery with old furniture removal</option>
+                <option data-quote-type="cleaning" value="Airbnb Turnover">Airbnb or Vacation Rental Turnover Cleaning</option>
+                <option data-quote-type="cleaning" value="Apartment Turnover Cleaning">Apartment Turnover Cleaning</option>
+                <option data-quote-type="cleaning" value="Move Out Cleaning">Move Out Cleaning</option>
+                <option data-quote-type="commercial" data-quote-key="commercial" value="Commercial Junk Removal">Commercial Junk Removal</option>
+                <option data-quote-type="delivery" disabled value="Furniture pickup and delivery" data-quote-key="furniture-delivery">Furniture pickup and delivery</option>
+                <option data-quote-type="delivery" disabled value="Marketplace furniture pickup from businesses" data-quote-key="marketplace-delivery">Marketplace furniture pickup from businesses</option>
+                <option data-quote-type="delivery" disabled value="Furniture store pickup and delivery" data-quote-key="store-delivery">Furniture store pickup and delivery</option>
+                <option data-quote-type="delivery" disabled value="Local commercial merchandise delivery" data-quote-key="merchandise-delivery">Local commercial merchandise delivery</option>
+                <option data-quote-type="delivery" disabled value="Scheduled business courier services" data-quote-key="courier-routes">Scheduled business courier services</option>
+                <option data-quote-type="delivery" disabled value="Furniture delivery with old furniture removal" data-quote-key="delivery-haul-away">Furniture delivery with old furniture removal</option>
                 <option value="Other">Other</option>
               </select>
               <noscript><p>For furniture or business delivery quotes, <a href="sms:+13059285773">text (305) 928-5773</a>.</p></noscript>
-              <fieldset class="delivery-fields" data-delivery-fields disabled hidden>
-                <legend>Delivery details</legend>
-                <p>Pickup must be at a store, warehouse, or other business location. Add other stops in the job description.</p>
-                <div class="form-group">
-                  <label for="pq-delivery-location">Delivery location or ZIP code</label>
-                  <input id="pq-delivery-location" name="delivery_location" required>
-                </div>
-                <div class="form-group">
-                  <label for="pq-delivery-dimensions">Approximate item dimensions</label>
-                  <input id="pq-delivery-dimensions" name="item_dimensions" required placeholder="Length × width × height">
-                </div>
-                <label class="delivery-origin" for="pq-delivery-business-pickup"><input id="pq-delivery-business-pickup" type="checkbox" name="business_pickup" value="Yes" required> Pickup is at a business location</label>
-              </fieldset>
             </div>
             <div class="form-group">
-              <label for="pq-date">Preferred Date *</label>
-              <select id="pq-date" name="preferred_date" required>
-                <option value="" disabled selected>When do you need this done?</option>
+              <label data-service-location-label for="pq-address">Job Address, City or ZIP Code (required)</label>
+              <input data-service-location type="text" id="pq-address" name="address" placeholder="Address, city or ZIP code" required>
+            </div>
+            <fieldset class="quote-fields" data-delivery-fields disabled hidden>
+              <legend>Delivery details</legend>
+              <p>Pickup must be at a store, warehouse, or other business location. Include any additional stops in the description.</p>
+              <div class="form-group">
+                <label for="pq-delivery-location">Drop-off address or ZIP code (required)</label>
+                <input id="pq-delivery-location" name="delivery_location" required>
+              </div>
+              <div class="form-group">
+                <label for="pq-delivery-dimensions">Approximate item dimensions (required)</label>
+                <input id="pq-delivery-dimensions" name="item_dimensions" required placeholder="Length × width × height">
+              </div>
+              <label class="delivery-origin" for="pq-delivery-business-pickup"><input id="pq-delivery-business-pickup" type="checkbox" name="business_pickup" value="Yes" required> Pickup is at a business location</label>
+            </fieldset>
+            <fieldset class="quote-fields" data-commercial-fields disabled hidden>
+              <legend>Business details (optional)</legend>
+              <div class="form-group">
+                <label for="pq-business-name">Business or property name</label>
+                <input id="pq-business-name" name="business_name" autocomplete="organization">
+              </div>
+              <div class="form-group">
+                <label for="pq-service-frequency">Recurring pickup frequency</label>
+                <input id="pq-service-frequency" name="service_frequency" placeholder="For example, weekly or monthly">
+              </div>
+            </fieldset>
+            <div class="form-group">
+              <label for="pq-date">Preferred Date (optional)</label>
+              <select id="pq-date" name="preferred_date">
+                <option value="" selected>No date selected</option>
                 <option value="Today - Same Day">Today (subject to availability)</option>
                 <option value="Tomorrow">Tomorrow</option>
                 <option value="Within 2-3 Days">Within 2–3 Days</option>
@@ -133,18 +148,19 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="pq-description">Describe the work you need *</label>
-              <textarea data-delivery-description id="pq-description" name="description" rows="4" placeholder="e.g. A sofa and a mattress on the third floor. Elevator access is available." required></textarea>
+              <label for="pq-description">Describe the work (required)</label>
+              <textarea id="pq-description" name="description" rows="4" aria-describedby="pq-description-help" required></textarea>
+              <p class="form-note" id="pq-description-help" data-quote-description-help>List the items and approximate quantity or volume. Include stairs, elevator access and any loading or parking restrictions.</p>
             </div>
             <div class="form-group">
-              <label data-delivery-access-label for="pq-access">Any Access Challenges?</label>
-              <input data-delivery-access type="text" id="pq-access" name="access_notes" placeholder="e.g. 2nd floor walk-up, no elevator, tight hallway, HOA building">
+              <label data-quote-access-label for="pq-access">Access details (optional)</label>
+              <input data-quote-access type="text" id="pq-access" name="access_notes" placeholder="e.g. 2nd floor walk-up, no elevator, tight hallway, HOA building">
             </div>
             <div class="quote-photo-sms">
               <h3>Have Photos of Your Items?</h3>
-              <p>Text us 2–3 photos of your items for a more accurate quote.</p>
-              <a class="btn-secondary" href="sms:+13059285773">Text Your Photos</a>
-              <p class="form-note">Photos are optional. You may continue submitting your quote request below.</p>
+              <p>Text 2–3 photos, the pickup location, any stairs or elevator details, parking or loading restrictions, and your preferred pickup window.</p>
+              <a class="btn-secondary" href="sms:+13059285773">Text a Photo for a Quote</a>
+              <p class="form-note">Photos are optional. We confirm scope and access before issuing a written quote.</p>
             </div>
             <button type="submit" class="btn-primary quote-submit-btn">Request a Quote</button>
             <p class="quote-status" data-quote-status role="status"></p>
