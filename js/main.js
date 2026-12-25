@@ -83,8 +83,12 @@
       if (choice) service.value = choice.value;
     }
 
+    // The initial markup already represents the standard (non-specialized) mode.
+    let activeMode;
     const updateServiceFields = () => {
       const mode = service.selectedOptions[0]?.dataset.quoteType;
+      if (mode === activeMode) return;
+      activeMode = mode;
       const isDelivery = mode === "delivery";
       deliveryFields.hidden = deliveryFields.disabled = !isDelivery;
       commercialFields.hidden = commercialFields.disabled = mode !== "commercial";

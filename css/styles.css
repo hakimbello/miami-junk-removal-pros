@@ -3,14 +3,14 @@
   src: url("/fonts/dm-sans-latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 750;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Fraunces";
   src: url("/fonts/fraunces-latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {
