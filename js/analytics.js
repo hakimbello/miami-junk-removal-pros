@@ -150,27 +150,10 @@
         <button type="button" class="btn-secondary" data-analytics-choice="decline">${spanish ? "Rechazar" : "Decline"}</button>
       </div>`;
     const main = document.querySelector("main");
-    if (settings) {
-      settings.hidden = false;
-      settings.querySelector('[data-analytics-choice="allow"]').disabled = browserOptOut;
-    } else if (main) {
-      main.before(panel);
-    }
-
     let storageUnavailable = false;
-    renderPreference = () => {
-      if (panel.contains(document.activeElement) && preference) main?.focus({ preventScroll: true });
-      panel.hidden = browserOptOut || preference !== null;
-      const status = settings?.querySelector("[role=status]");
-      if (status) {
-        status.textContent = browserOptOut ? "Analytics is off because of your browser privacy preference."
-          : optedIn ? "Analytics is allowed." : "Analytics is off.";
-        if (storageUnavailable) status.textContent += " Your browser could not save this choice for future visits.";
-      }
-    };
-    renderPreference();
+    let mounted = false;
 
-    (settings || panel).addEventListener("click", (event) => {
+    const handleChoice = (event) => {
       const choice = event.target.closest("[data-analytics-choice]")?.dataset.analyticsChoice;
       if ((choice !== "allow" && choice !== "decline") || (choice === "allow" && browserOptOut)) return;
       try {
@@ -180,6 +163,35 @@
         storageUnavailable = true;
       }
       applyPreference(choice);
-    });
+    };
+
+    const mountPanel = () => {
+      if (mounted || settings) return;
+      mounted = true;
+      document.body.append(panel);
+      panel.addEventListener("click", handleChoice);
+      panel.hidden = browserOptOut || preference !== null;
+    };
+
+    renderPreference = () => {
+      if (panel.contains(document.activeElement) && preference) main?.focus({ preventScroll: true });
+      if (!mounted && !settings && !browserOptOut && preference === null) mountPanel();
+      else if (mounted) panel.hidden = browserOptOut || preference !== null;
+      const status = settings?.querySelector("[role=status]");
+      if (status) {
+        status.textContent = browserOptOut ? "Analytics is off because of your browser privacy preference."
+          : optedIn ? "Analytics is allowed." : "Analytics is off.";
+        if (storageUnavailable) status.textContent += " Your browser could not save this choice for future visits.";
+      }
+    };
+
+    if (settings) {
+      settings.hidden = false;
+      settings.querySelector('[data-analytics-choice="allow"]').disabled = browserOptOut;
+      settings.addEventListener("click", handleChoice);
+      renderPreference();
+    } else if (!browserOptOut && preference === null) {
+      setTimeout(mountPanel, 0);
+    }
   });
 })();

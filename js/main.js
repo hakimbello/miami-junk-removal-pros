@@ -8,8 +8,6 @@
       toggle.setAttribute("aria-expanded", String(open));
     };
 
-    nav.classList.add("nav-ready");
-    toggle.hidden = false;
     toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") === "false"));
     nav.addEventListener("click", (event) => {
       const link = event.target.closest("a");
@@ -75,12 +73,19 @@
     const initialAccessLabel = accessLabel?.textContent;
 
     const options = [...service.options];
-    options.filter((option) => option.dataset.quoteType === "delivery").forEach((option) => {
-      option.disabled = false;
-    });
+    const enableDeliveryOptions = () => {
+      options.forEach((option) => {
+        if (option.dataset.quoteType === "delivery" && option.disabled) option.disabled = false;
+      });
+    };
     if (service.id === "pq-service" && requestedService) {
+      enableDeliveryOptions();
       const choice = options.find((option) => option.dataset.quoteKey === requestedService);
       if (choice) service.value = choice.value;
+    } else {
+      setTimeout(enableDeliveryOptions, 0);
+      service.addEventListener("pointerdown", enableDeliveryOptions, { once: true });
+      service.addEventListener("focus", enableDeliveryOptions, { once: true });
     }
 
     // The initial markup already represents the standard (non-specialized) mode.
