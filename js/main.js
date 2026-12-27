@@ -3,15 +3,33 @@
   const nav = document.getElementById("main-nav");
 
   if (toggle && nav) {
+    const subtoggle = nav.querySelector(".nav-subtoggle");
+    const submenu = subtoggle ? document.getElementById(subtoggle.getAttribute("aria-controls")) : null;
+    const setSubmenu = (open) => {
+      if (!subtoggle || !submenu) return;
+      submenu.hidden = !open;
+      subtoggle.setAttribute("aria-expanded", String(open));
+    };
     const setMenu = (open) => {
       nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
+      if (!open) setSubmenu(false);
     };
 
     toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") === "false"));
+    if (subtoggle && submenu) {
+      subtoggle.addEventListener("click", () => setSubmenu(subtoggle.getAttribute("aria-expanded") === "false"));
+      document.addEventListener("click", (event) => {
+        if (subtoggle.getAttribute("aria-expanded") === "true" && !event.target.closest(".nav-dropdown")) {
+          setSubmenu(false);
+        }
+      });
+    }
     nav.addEventListener("click", (event) => {
       const link = event.target.closest("a");
-      if (!link || toggle.getAttribute("aria-expanded") !== "true") return;
+      if (!link) return;
+      setSubmenu(false);
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
       setMenu(false);
       const url = new URL(link.href);
       if (!url.hash || url.pathname !== window.location.pathname || url.search !== window.location.search) return;
@@ -22,7 +40,13 @@
       }
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return;
+      if (event.key !== "Escape") return;
+      if (subtoggle && subtoggle.getAttribute("aria-expanded") === "true") {
+        setSubmenu(false);
+        subtoggle.focus();
+        return;
+      }
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
       setMenu(false);
       if (toggle.getClientRects().length) toggle.focus();
     });
