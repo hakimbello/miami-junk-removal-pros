@@ -198,7 +198,7 @@
               </div>
               <div class="form-group">
                 <label for="phone">Phone Number We Can Reach You At (required)</label>
-                <input type="tel" id="phone" name="phone" placeholder="(305) 000-0000" autocomplete="tel" required>
+                <input type="tel" id="phone" name="phone" placeholder="(305) 000-0000" inputmode="tel" autocomplete="tel" required>
               </div>
               <div class="form-group">
                 <label for="service">Service (required)</label>
@@ -229,7 +229,7 @@
               </div>
               <div class="form-group">
                 <label data-service-location-label for="address">Job Address, City or ZIP Code (required)</label>
-                <input data-service-location type="text" id="address" name="address" placeholder="Address, city or ZIP code" required>
+                <input data-service-location type="text" id="address" name="address" placeholder="Address, city or ZIP code" autocomplete="street-address" required>
               </div>
             <fieldset class="quote-fields" data-delivery-fields disabled hidden>
               <legend>Delivery details</legend>
@@ -266,16 +266,16 @@
               <div class="form-group">
                 <label for="message">Describe the work (required)</label>
                 <textarea id="message" name="message" rows="3" aria-describedby="message-help" required></textarea>
-                <p class="form-note" id="message-help" data-quote-description-help>List the items and approximate quantity or volume. Include stairs, elevator access and any loading or parking restrictions.</p>
+                <p class="form-note" id="message-help" data-quote-description-help>List the items and approximate volume, stairs or elevator access, parking restrictions, and your preferred pickup date.</p>
               </div>
               <div class="quote-photo-sms">
                 <h3>Have Photos of Your Items?</h3>
-                <p>Text 2–3 photos, the pickup location, any stairs or elevator details, parking or loading restrictions, and your preferred pickup window.</p>
+                <p>Text 2–3 photos, the pickup location or ZIP code, any stairs or elevator details, parking or loading restrictions, and your preferred pickup date.</p>
                 <a class="btn-secondary" href="sms:+13059285773">Text a Photo for a Quote</a>
                 <p class="form-note">Photos are optional. We confirm scope and access before issuing a written quote.</p>
               </div>
               <button type="submit" class="btn-primary">Request a Quote</button>
-              <p class="quote-status" data-quote-status role="status"></p>
+              <p class="quote-status" data-quote-status role="status" aria-live="polite"></p>
               <p class="form-note">By submitting, you agree to be contacted about your quote at the phone number provided. See our <a href="/privacy">Privacy Policy</a>. Or text us directly: <a href="sms:+13059285773">📱 (305) 928-5773</a> | Available 7AM–7PM, 7 days a week</p>
             </form></div>
   </div>

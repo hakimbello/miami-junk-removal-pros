@@ -78,7 +78,7 @@
             </div>
             <div class="form-group">
               <label for="pq-phone">Phone Number We Can Reach You At (required)</label>
-              <input type="tel" id="pq-phone" name="phone" placeholder="(305) 000-0000" autocomplete="tel" required>
+              <input type="tel" id="pq-phone" name="phone" placeholder="(305) 000-0000" inputmode="tel" autocomplete="tel" required>
             </div>
             <div class="form-group">
               <label for="pq-service">Service (required)</label>
@@ -109,7 +109,7 @@
             </div>
             <div class="form-group">
               <label data-service-location-label for="pq-address">Job Address, City or ZIP Code (required)</label>
-              <input data-service-location type="text" id="pq-address" name="address" placeholder="Address, city or ZIP code" required>
+              <input data-service-location type="text" id="pq-address" name="address" placeholder="Address, city or ZIP code" autocomplete="street-address" required>
             </div>
             <fieldset class="quote-fields" data-delivery-fields disabled hidden>
               <legend>Delivery details</legend>
@@ -163,7 +163,7 @@
               <p class="form-note">Photos are optional. We confirm scope and access before issuing a written quote.</p>
             </div>
             <button type="submit" class="btn-primary quote-submit-btn">Request a Quote</button>
-            <p class="quote-status" data-quote-status role="status"></p>
+            <p class="quote-status" data-quote-status role="status" aria-live="polite"></p>
             <p class="form-note">
               By submitting you agree to be contacted by Miami Junk Removal Pros at the phone number provided. See our <a href="/privacy">Privacy Policy</a>. Or skip the form and text us directly:
               <a href="sms:+13059285773">Text (305) 928-5773</a>
@@ -200,11 +200,15 @@
               </li>
             </ol>
           </div>
-          <p><a href="/pricing">See the pricing guide</a></p>
+          <p><a href="/pricing">See the pricing guide</a> · <a href="/pages/junk-removal-cost-miami">Compare junk removal costs</a></p>
           <div class="quote-contact-box">
             <h3>Prefer to Call or Text Directly?</h3>
-            <a href="tel:+13059285773" class="btn-primary contact-btn">Call (305) 928-5773</a>
-            <a href="sms:+13059285773" class="btn-secondary contact-btn">Text Us a Photo</a>
+            <p>Serving Miami-Dade and Broward daily, 7 AM to 7 PM. Call or text <strong>(305) 928-5773</strong> with item photos, pickup ZIP code, stairs or elevator details, parking rules, and preferred date.</p>
+            <div class="cta-buttons">
+              <a href="tel:+13059285773" class="btn-primary contact-btn">Call (305) 928-5773</a>
+              <a href="sms:+13059285773" class="btn-secondary contact-btn">Text Us a Photo</a>
+            </div>
+            <p class="form-note">We exclude construction/demolition debris, hazardous materials, pianos, hot tubs, and specialized heavy equipment. Appliances must be safely disconnected before pickup.</p>
           </div>
         </div>
       </div>

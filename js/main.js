@@ -133,8 +133,8 @@
         if (!response.ok) {
           if (response.status >= 500) throw new Error("Submission confirmation unavailable");
           status.textContent = response.status === 429
-            ? "The form is temporarily busy. Please wait and try again, or text us a photo."
-            : "Your request was rejected. Check your details, or call or text us for a quote.";
+            ? "The form is temporarily busy. Please wait and try again, or text photos to (305) 928-5773."
+            : "Your request could not be submitted. Check your details, or call or text (305) 928-5773 for a quote.";
           return;
         }
 
@@ -144,10 +144,10 @@
           throw new Error("Submission confirmation unavailable");
         }
         form.reset();
-        status.textContent = "We received your request and will contact you about your quote.";
+        status.textContent = "We received your request and will contact you about your written quote.";
         track("generate_lead");
       } catch {
-        status.textContent = "We couldn’t confirm receipt. Your details are still here. Call or text us to check before resending.";
+        status.textContent = "We couldn’t confirm receipt. Your details are still here. Call or text (305) 928-5773 to check before resending.";
       } finally {
         button.disabled = false;
         submitting = false;
