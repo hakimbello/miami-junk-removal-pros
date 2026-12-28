@@ -64,6 +64,7 @@
   };
 
   document.addEventListener("click", (event) => {
+    if (event.defaultPrevented) return;
     const link = event.target.closest("a[href]");
     if (!link) return;
     const url = new URL(link.href);
@@ -163,8 +164,9 @@
         }
 
         const result = await response.json();
-        if (result?.error || result?.errors?.length || result?.ok === false ||
-            (result?.ok !== true && typeof result?.next !== "string")) {
+        const confirmed = result?.ok === true ||
+          (typeof result?.next === "string" && result.next.trim().length > 0);
+        if (!confirmed || result?.error || result?.errors?.length || result?.ok === false) {
           throw new Error("Submission confirmation unavailable");
         }
         form.reset();

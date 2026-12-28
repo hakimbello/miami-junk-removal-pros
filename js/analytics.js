@@ -168,7 +168,9 @@
     const mountPanel = () => {
       if (mounted || settings) return;
       mounted = true;
-      document.body.append(panel);
+      // Keep mobile consent in the page flow after the introductory section.
+      if (main?.firstElementChild) main.firstElementChild.after(panel);
+      else (main || document.body).append(panel);
       panel.addEventListener("click", handleChoice);
       panel.hidden = browserOptOut || preference !== null;
     };
